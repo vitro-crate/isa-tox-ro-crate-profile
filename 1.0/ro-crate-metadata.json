@@ -7,10 +7,10 @@
         "Dataset",
         "Profile"
       ],
-      "datePublished": "2026-10-30",
+      "datePublished": "2026-11-23",
       "name": "ISA-Tox RO-Crate Profile",
       "description": "Toxicology (in vitro New Approach Methodology) domain extension of the ISA RO-Crate Profile: the entity types, ontology-backed properties and SHACL shapes needed to describe in vitro toxicology studies.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
@@ -56,6 +56,9 @@
         },
         {
           "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/13_lab_process_protocol.ttl"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/14_identifier_namespaces.ttl"
         },
         {
           "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/1_cell_line_sample.ttl"
@@ -241,6 +244,23 @@
       "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/13_lab_process_protocol.ttl",
       "@type": "File",
       "name": "13 lab process protocol",
+      "encodingFormat": [
+        "text/turtle",
+        {
+          "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/874"
+        }
+      ],
+      "conformsTo": {
+        "@id": "https://www.w3.org/TR/shacl/"
+      },
+      "license": {
+        "@id": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/14_identifier_namespaces.ttl",
+      "@type": "File",
+      "name": "14 identifier namespaces",
       "encodingFormat": [
         "text/turtle",
         {
@@ -446,6 +466,9 @@
         },
         {
           "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/13_lab_process_protocol.ttl"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/14_identifier_namespaces.ttl"
         },
         {
           "@id": "https://raw.githubusercontent.com/johannehouweling/vitro-crate/main/profiles/shapes/tox/1_cell_line_sample.ttl"

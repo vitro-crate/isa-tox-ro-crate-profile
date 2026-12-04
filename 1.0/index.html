@@ -22,7 +22,7 @@ img { display: block; max-width: 100%; margin: 1.25rem auto; background: #fff;
 <body>
 <h1 id="isa-tox-ro-crate-profile">ISA-Tox RO-Crate Profile</h1>
 <ul>
-<li>Version: 1.0.0</li>
+<li>Version: 1.1.0</li>
 <li>Permalink: <a href="https://w3id.org/ro/crate/isa-tox/1.0">https://w3id.org/ro/crate/isa-tox/1.0</a> (registration pending)</li>
 <li>Published at: <a href="https://vitro-crate.github.io/isa-tox-ro-crate-profile/1.0/">https://vitro-crate.github.io/isa-tox-ro-crate-profile/1.0/</a></li>
 <li>Licence: this text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the SHACL shapes MIT</li>
@@ -46,6 +46,7 @@ img { display: block; max-width: 100%; margin: 1.25rem auto; background: #fff;
 <li><a href="#labprotocol---protocol-record">LabProtocol - Protocol record</a></li>
 </ul>
 </li>
+<li><a href="#identifier-namespaces">Identifier Namespaces</a></li>
 </ul>
 <h2 id="overview">Overview</h2>
 <p>This profile extends the <a href="https://isa-tools.org/index.html">ISA</a> <a href="https://www.researchobject.org/ro-crate/">RO-Crate</a> profile
@@ -59,8 +60,8 @@ express them.</p>
 <p>Chemical entities are represented as <a href="https://bioschemas.org/MolecularEntity">MolecularEntity</a> instances,
 biological materials as <a href="https://bioschemas.org/BioSample">BioSample</a> entities, a Bioschemas subtype of
 <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#sample">Sample</a>, classified by <code>sampleType</code>, and experimental steps as
-<a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprocess">LabProcess</a> entities classified by the <code>intendedUse</code> of the protocol record they execute:
-<code>TestSystemPreparation</code>, <code>Exposure</code>, <code>EndpointReadout</code> or <code>DataAnalysis</code>. A step whose protocol record declares
+<a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprocess">LabProcess</a> entities classified by the <code>intendedUse</code> of the protocol they execute:
+<code>TestSystemPreparation</code>, <code>Exposure</code>, <code>EndpointReadout</code> or <code>DataAnalysis</code>. A step whose protocol declares
 none of these four terms is validated against the base and ISA layers only; a term outside this set is reported
 as a warning.</p>
 <p>The entity types align with the six modules of the Minimum Information Table for the Safety of Engineered
@@ -69,7 +70,7 @@ material details with the MolecularEntity; biological model specifics with the S
 endpoint readouts, and analysis and statistics with the four step types.</p>
 <p>Requirement levels follow <a href="https://tools.ietf.org/html/rfc2119">RFC 2119</a>.</p>
 <p><img alt="The ISA-Tox model of an in vitro NAM study: source cells are prepared into a test system, exposed, read out and
-analysed, each step following a protocol record and producing the next material or
+analysed, each step following a protocol and producing the next material or
 file." src="figures/isa-tox-model.svg" /></p>
 <h2 id="conformance">Conformance</h2>
 <p>A crate following this profile declares conformance using the <strong>RO-Crate 1.2</strong> convention: the
@@ -104,7 +105,7 @@ the profile extends. Both referenced profiles are declared as contextual entitie
   &quot;@id&quot;: &quot;https://w3id.org/ro/crate/isa-tox/1.0&quot;,
   &quot;@type&quot;: [&quot;CreativeWork&quot;, &quot;Profile&quot;],
   &quot;name&quot;: &quot;ISA-Tox RO-Crate Profile&quot;,
-  &quot;version&quot;: &quot;1.0.0&quot;
+  &quot;version&quot;: &quot;1.1.0&quot;
 }
 </code></pre>
 <p>The shapes are open-world: a property this profile does not name is neither required nor forbidden.</p>
@@ -112,7 +113,82 @@ the profile extends. Both referenced profiles are declared as contextual entitie
 description with the SHACL shapes is published at
 <a href="https://vitro-crate.github.io/isa-tox-ro-crate-profile/1.0/ro-crate-metadata.json">https://vitro-crate.github.io/isa-tox-ro-crate-profile/1.0/ro-crate-metadata.json</a>.</p>
 <h2 id="requirements">Requirements</h2>
-<p>An Investigation MUST include at least one Exposure referenced by one of its Studies or Assays.</p>
+<h3 id="investigation">Investigation</h3>
+<p>Is based on the <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#investigation">ISA Investigation</a>, the Root Data Entity of the crate.
+An Investigation MUST include at least one Exposure referenced by one of its Studies or Assays.</p>
+<p>The following rows are those of the ISA Investigation that this profile checks.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Required</th>
+<th>Expected Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>@id</td>
+<td>MUST</td>
+<td>Text or URL</td>
+<td>Should be "./": the investigation is the root data entity.</td>
+</tr>
+<tr>
+<td>@type</td>
+<td>MUST</td>
+<td><a href="https://schema.org/Dataset">schema.org/Dataset</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>additionalType</td>
+<td>MUST</td>
+<td>Text or URL</td>
+<td>'Investigation' or ontology term to identify it as an Investigation.</td>
+</tr>
+<tr>
+<td>identifier</td>
+<td>MUST</td>
+<td>Text or URL</td>
+<td>Identifying descriptor of the investigation.</td>
+</tr>
+<tr>
+<td>name</td>
+<td>MUST</td>
+<td>Text</td>
+<td>A title of the investigation.</td>
+</tr>
+<tr>
+<td>description</td>
+<td>MUST</td>
+<td>Text</td>
+<td>A description of the investigation (e.g. an abstract).</td>
+</tr>
+<tr>
+<td>license</td>
+<td>MUST</td>
+<td>URL or <a href="https://schema.org/CreativeWork">schema.org/CreativeWork</a></td>
+<td>The terms under which the depositor permits reuse.</td>
+</tr>
+<tr>
+<td>datePublished</td>
+<td>MUST</td>
+<td>DateTime</td>
+<td>When the Investigation was published.</td>
+</tr>
+<tr>
+<td>creator</td>
+<td>SHOULD</td>
+<td><a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#person">schema.org/Person</a></td>
+<td>The creators of the investigation.</td>
+</tr>
+<tr>
+<td>dateCreated</td>
+<td>SHOULD</td>
+<td>DateTime</td>
+<td>When the Investigation was created.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="study---adverse-outcome-pathway">Study - Adverse Outcome Pathway</h3>
 <p>Is based on the <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#study">ISA Study</a>. A study links the Adverse Outcome Pathway it addresses
 via <code>schema:mentions</code>, by its AOP-Wiki IRI <code>https://aopwiki.org/aops/&lt;id&gt;</code>.</p>
@@ -334,7 +410,7 @@ instances, each denoting a single defined molecule and bearing the structural pr
 <td>@id</td>
 <td>MUST</td>
 <td>Text or URL</td>
-<td>SHOULD be an absolute, resolvable compound IRI — a <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a>, <a href="https://comptox.epa.gov/dashboard/">CompTox</a> or <a href="https://compoundcloud.wikibase.cloud/">CompoundWiki</a> entry (<code>https://compoundcloud.wikibase.cloud/entity/Q&lt;n&gt;</code>). A crate-local identifier (<code>#iopanoic-acid</code>) is allowed, and is the only option for a coded or proprietary test item with no public record; the compound's identity is carried by <code>inChIKey</code> and <code>identifier</code> either way.</td>
+<td>SHOULD be an absolute, resolvable compound IRI — a <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a>, <a href="https://comptox.epa.gov/dashboard/">CompTox</a> or <a href="https://compoundcloud.wikibase.cloud/">CompoundWiki</a> entry (<code>https://compoundcloud.wikibase.cloud/entity/Q&lt;n&gt;</code>). A crate-local identifier (<code>#iopanoic-acid</code>) is allowed, and is the only option for a coded or proprietary test item with no public record; the compound's identity is carried by <code>inChIKey</code> and <code>identifier</code> either way. An <code>@id</code> at a PubChem or Compound Wiki address MUST be <a href="#identifier-namespaces">well-formed</a>.</td>
 </tr>
 <tr>
 <td>@type</td>
@@ -545,7 +621,7 @@ identified by its Cellosaurus accession.</p>
 <td>identifier</td>
 <td>SHOULD</td>
 <td>Text, URL or <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#propertyvalue">schema.org/PropertyValue</a></td>
-<td>The cell-line identity resolved to a <a href="https://www.cellosaurus.org/">Cellosaurus</a> accession (e.g. <code>CVCL_0027</code>).</td>
+<td>The cell line's <a href="https://www.cellosaurus.org/">Cellosaurus</a> accession (e.g. <code>CVCL_0027</code>, also written <code>RRID:CVCL_0027</code>), its Cellosaurus address, or a PropertyValue whose value is the accession. A name is not an accession, and does not count.</td>
 </tr>
 <tr>
 <td>additionalProperty</td>
@@ -829,10 +905,10 @@ MUST declare the test system as <code>schema:object</code> and the exposed mater
 <code>isBasedOn</code> in reverse yields the derivation chain: exposed test system → test system → source cells.</p>
 <h3 id="labprocess---test-system-preparation">LabProcess - Test System Preparation</h3>
 <p>A <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprocess">LabProcess</a> that prepares the biological model from its source cells, including its
-maintenance in culture, typed by the <code>intendedUse</code> of its protocol record, one of the preparation types
+maintenance in culture, typed by the <code>intendedUse</code> of the protocol it executes, one of the preparation types
 below. A test system may be prepared in several steps. A stably modified line constitutes the source material
 itself and is not represented as a preparation step.</p>
-<p>A step is recognised as a test system preparation when the <code>intendedUse</code> of its protocol record is one of these
+<p>A step is recognised as a test system preparation when the <code>intendedUse</code> of the protocol it executes is one of these
 terms, reused from EFO, OBI and GO:</p>
 <table>
 <thead>
@@ -906,7 +982,7 @@ terms, reused from EFO, OBI and GO:</p>
 <td>executesLabProtocol</td>
 <td>MUST</td>
 <td><a href="#labprotocol---protocol-record">bioschemas.org/LabProtocol</a></td>
-<td>The step's protocol record; exactly one SHOULD be declared.</td>
+<td>The step's protocol: the documents deposited for it, or else its protocol record.</td>
 </tr>
 </tbody>
 </table>
@@ -931,8 +1007,8 @@ for this step:</p>
 </table>
 <h3 id="labprocess---exposure">LabProcess - Exposure</h3>
 <p>A <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprocess">LabProcess</a> that exposes the test system to one or more chemicals, typed by the
-<code>intendedUse</code> of its protocol record, treatment protocol (EFO:0003969). It declares the cultured
-<a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#sample">Sample</a> as <code>object</code>, executes a protocol record naming the compounds applied, and declares the
+<code>intendedUse</code> of the protocol it executes, treatment protocol (EFO:0003969). It declares the cultured
+<a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#sample">Sample</a> as <code>object</code>, executes a protocol naming the compounds applied, and declares the
 exposed <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#sample">Sample</a>(s) as <code>result</code>.</p>
 <p>The experimental design is recorded in a condition table (CSVW): a data file <code>about</code> those exposed Samples, with
 one row per well giving cell line, compound, concentration and exposure duration.</p>
@@ -986,7 +1062,7 @@ one row per well giving cell line, compound, concentration and exposure duration
 <td>executesLabProtocol</td>
 <td>MUST</td>
 <td><a href="#labprotocol---protocol-record">bioschemas.org/LabProtocol</a></td>
-<td>The step's protocol record; exactly one SHOULD be declared, whose <code>reagent</code>s MUST include at least one test or control compound (a MolecularEntity).</td>
+<td>The step's protocol: the documents deposited for it, or else its protocol record. Its <code>reagent</code>s MUST include at least one test or control compound (a MolecularEntity).</td>
 </tr>
 </tbody>
 </table>
@@ -1020,8 +1096,8 @@ for this step:</p>
 </tbody>
 </table>
 <h3 id="labprocess---endpoint-readout">LabProcess - Endpoint Readout</h3>
-<p>A <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprocess">LabProcess</a> that measures the assay endpoint, typed by the <code>intendedUse</code> of its protocol
-record, assay protocol (BAO:0000523).</p>
+<p>A <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprocess">LabProcess</a> that measures the assay endpoint, typed by the <code>intendedUse</code> of the protocol
+it executes, assay protocol (BAO:0000523).</p>
 <table>
 <thead>
 <tr>
@@ -1072,7 +1148,7 @@ record, assay protocol (BAO:0000523).</p>
 <td>executesLabProtocol</td>
 <td>MUST</td>
 <td><a href="#labprotocol---protocol-record">bioschemas.org/LabProtocol</a></td>
-<td>The step's protocol record; exactly one SHOULD be declared.</td>
+<td>The step's protocol: the documents deposited for it, or else its protocol record.</td>
 </tr>
 </tbody>
 </table>
@@ -1125,13 +1201,15 @@ for this step:</p>
 </tr>
 </tbody>
 </table>
+<p>A substrate that is a chemical is also a <code>reagent</code> of the <a href="#labprotocol---protocol-record">protocol</a> the step executes:
+a MolecularEntity that carries its identifiers, while the <code>Substrate</code> parameter keeps its name as stated.</p>
 <blockquote>
 <p><strong>Note:</strong> <code>propertyID</code> IRIs are given in each ontology's native canonical form (OBO Foundry PURLs, EFO under
 <code>www.ebi.ac.uk/efo/</code>, BAO under <code>www.bioassayontology.org/bao#</code>) rather than routed through a single resolver.</p>
 </blockquote>
 <h3 id="labprocess---data-analysis">LabProcess - Data Analysis</h3>
 <p>A <a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprocess">LabProcess</a> that derives the reported results from the raw measurements, typed by the
-<code>intendedUse</code> of its protocol record, data transformation (OBI:0200000). It consumes the raw-data File(s)
+<code>intendedUse</code> of the protocol it executes, data transformation (OBI:0200000). It consumes the raw-data File(s)
 produced by the <a href="#labprocess---endpoint-readout">Endpoint Readout</a> and declares the processed-data File(s) as its
 result.</p>
 <table>
@@ -1184,7 +1262,7 @@ result.</p>
 <td>executesLabProtocol</td>
 <td>MUST</td>
 <td><a href="#labprotocol---protocol-record">bioschemas.org/LabProtocol</a></td>
-<td>The step's protocol record; exactly one SHOULD be declared, and it SHOULD be <code>isBasedOn</code> the deposited analysis script (a File co-typed <code>SoftwareSourceCode</code> and <code>LabProtocol</code>).</td>
+<td>The step's protocol: the documents deposited for it, or else its protocol record. It SHOULD be the deposited analysis script (a File co-typed <code>SoftwareSourceCode</code> and <code>LabProtocol</code>), or a protocol record <code>isBasedOn</code> it.</td>
 </tr>
 </tbody>
 </table>
@@ -1219,10 +1297,12 @@ OECD Harmonised Template 201's <em>Data &amp; Analysis</em> module, are recommen
 </table>
 <h3 id="labprotocol---protocol-record">LabProtocol - Protocol record</h3>
 <p>Based on the Bioschemas <a href="https://bioschemas.org/LabProtocol">LabProtocol</a> type
-(<a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprotocol">ISA LabProtocol</a>). Each LabProcess executes exactly one protocol record. The record is present
-whether or not a document was deposited, since its <code>intendedUse</code> determines the type of the step. A deposited
-standard operating procedure is a <code>File</code> additionally typed <code>LabProtocol</code>, referenced by the record through
-<code>isBasedOn</code>; one document may therefore serve several steps.</p>
+(<a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#labprotocol">ISA LabProtocol</a>). A LabProcess executes the documents deposited for it, or else
+a protocol record; the <code>intendedUse</code> of what it executes determines the type of the step. A deposited standard
+operating procedure is a <code>File</code> additionally typed <code>LabProtocol</code>, identified by its path in the crate. It carries
+the <code>intendedUse</code> and the <code>reagent</code>s of the steps that execute it, so several steps share it only where these
+agree. A step with no document, or one that differs from another step on its document, executes a protocol
+record that refers to its documents through <code>isBasedOn</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1237,7 +1317,7 @@ standard operating procedure is a <code>File</code> additionally typed <code>Lab
 <td>@id</td>
 <td>MUST</td>
 <td>Text or URL</td>
-<td>One record per step, e.g. the process <code>@id</code> followed by <code>_protocol</code>.</td>
+<td>A document's path in the crate. One record per step that executes no document, e.g. the process <code>@id</code> followed by <code>_protocol</code>.</td>
 </tr>
 <tr>
 <td>@type</td>
@@ -1249,7 +1329,7 @@ standard operating procedure is a <code>File</code> additionally typed <code>Lab
 <td>intendedUse</td>
 <td>SHOULD</td>
 <td><a href="https://github.com/nfdi4plants/isa-ro-crate-profile/blob/1.0.0-draft.1/profile/isa_ro_crate.md#definedterm">schema.org/DefinedTerm</a></td>
-<td>The protocol type of its step, from the table below, written as <code>{"@id": …}</code> and described once in the graph.</td>
+<td>The protocol type of the steps that execute it, from the table below, written as <code>{"@id": …}</code> and described once in the graph.</td>
 </tr>
 <tr>
 <td>name</td>
@@ -1261,7 +1341,7 @@ standard operating procedure is a <code>File</code> additionally typed <code>Lab
 <td>description</td>
 <td>SHOULD</td>
 <td>Text</td>
-<td>What the lab stated about the procedure; a builder writes none of its own.</td>
+<td>What the lab stated about the procedure. A document keeps the description it already has; a record carries none but the lab's, since a builder writes none of its own.</td>
 </tr>
 <tr>
 <td>url</td>
@@ -1273,13 +1353,13 @@ standard operating procedure is a <code>File</code> additionally typed <code>Lab
 <td>reagent</td>
 <td>MAY</td>
 <td><a href="#molecularentity---test-and-control-chemicals">bioschemas.org/MolecularEntity</a></td>
-<td>The compounds the protocol applied. On the Exposure's record this is a MUST: the test and control compounds, at least one, checked on the Exposure step.</td>
+<td>The compounds the protocol applied. On what the Exposure executes this is a MUST: the test and control compounds, at least one, checked on the Exposure step.</td>
 </tr>
 <tr>
 <td>isBasedOn</td>
 <td>MAY</td>
 <td><a href="https://schema.org/MediaObject">File</a></td>
-<td>The deposited documents the step follows.</td>
+<td>On a record, the deposited documents the step follows.</td>
 </tr>
 </tbody>
 </table>
@@ -1309,5 +1389,94 @@ standard operating procedure is a <code>File</code> additionally typed <code>Lab
 </tr>
 </tbody>
 </table>
+<h2 id="identifier-namespaces">Identifier Namespaces</h2>
+<p>An identifier this profile checks MUST have the form its registry gives it. The form is the one the
+<a href="https://bioregistry.io">Bioregistry</a> publishes for that namespace: the pattern of the local identifier, and the
+URI format that turns it into an address. The shapes name the record each pattern comes from, and a test holds
+every pattern to a vendored copy of the records, so no form is typed from memory. The record is where a form is
+looked up; it is never the identifier. A Person is <code>https://orcid.org/0000-0002-1825-0097</code>, not a Bioregistry
+address.</p>
+<p>Two checks apply to every entity of their type. Every Person MUST be identified by an ORCID iD, and every
+Organization, an affiliation included, MUST be identified by a ROR ID. An Organization the crate names only as a
+<code>funder</code> SHOULD be identified by a ROR ID: a funding programme is often named as a funder and has no ROR record
+to give, while the organisation that awarded the grant does (an EU grant's funder is the European Commission, and
+its grant agreement is identified by its DOI, <code>https://doi.org/10.3030/&lt;number&gt;</code>, or its CORDIS address). None may
+be invented to satisfy the profile: a person or an organisation no registry confirms an identifier for is
+reported, and only the depositor can answer it.</p>
+<p>Every other check applies only where the crate claims the namespace. An entity whose <code>@id</code> starts with one of the
+addresses below MUST have that namespace's form; a chemical with a crate-local <code>@id</code> (<code>#iopanoic-acid</code>) is not
+checked against PubChem. The address is matched in full, so an ontology's own IRI
+(<code>http://purl.obolibrary.org/obo/ncit.owl</code>) is not a term, and neither is the scheme an identifier PropertyValue
+names in its <code>propertyID</code> (<code>https://orcid.org</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Namespace</th>
+<th>An <code>@id</code> that starts with</th>
+<th>Bioregistry record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ORCID iD</td>
+<td><code>https://orcid.org/</code></td>
+<td><a href="https://bioregistry.io/registry/orcid">orcid</a></td>
+</tr>
+<tr>
+<td>ROR ID</td>
+<td><code>https://ror.org/</code></td>
+<td><a href="https://bioregistry.io/registry/ror">ror</a></td>
+</tr>
+<tr>
+<td>PubChem compound</td>
+<td><code>https://pubchem.ncbi.nlm.nih.gov/compound/</code></td>
+<td><a href="https://bioregistry.io/registry/pubchem.compound">pubchem.compound</a></td>
+</tr>
+<tr>
+<td>Compound Wiki item</td>
+<td><code>https://compoundcloud.wikibase.cloud/entity/</code></td>
+<td>none: the Bioregistry holds no record, and the form is the profile's (<code>Q</code> and digits)</td>
+</tr>
+<tr>
+<td>Cellosaurus</td>
+<td><code>https://www.cellosaurus.org/</code></td>
+<td><a href="https://bioregistry.io/registry/cellosaurus">cellosaurus</a></td>
+</tr>
+<tr>
+<td>DOI</td>
+<td><code>https://doi.org/</code></td>
+<td><a href="https://bioregistry.io/registry/doi">doi</a></td>
+</tr>
+<tr>
+<td>CORDIS project</td>
+<td><code>https://cordis.europa.eu/project/id/</code></td>
+<td><a href="https://bioregistry.io/registry/cordis.project">cordis.project</a></td>
+</tr>
+<tr>
+<td>AOP-Wiki pathway</td>
+<td><code>https://aopwiki.org/aops/</code></td>
+<td><a href="https://bioregistry.io/registry/aop">aop</a></td>
+</tr>
+<tr>
+<td>AOP-Wiki key event</td>
+<td><code>https://aopwiki.org/events/</code></td>
+<td><a href="https://bioregistry.io/registry/aop.events">aop.events</a></td>
+</tr>
+<tr>
+<td>Ontology terms</td>
+<td>the ontology's term prefix, e.g. <code>http://purl.obolibrary.org/obo/NCIT_</code></td>
+<td>one per ontology: BAO, ChEBI, CL, EFO, GO, IAO, MSIO, NCBITaxon, NCIT, OBI, PATO, UBERON, UO</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>value</code> of an identifier PropertyValue is checked by the name that states its scheme: <code>ORCID</code>, <code>CAS</code>,
+<code>PubChem CID</code>, <code>DTXSID</code>, <code>Compound Wiki</code>, <code>DOI</code> and <code>PubMedID</code>, each against its record (<code>comptox</code> for a DTXSID,
+<code>pubmed</code> for a PubMed identifier), and a DOI is stated bare (<code>10.1038/s41597-022-01807-3</code>). A chemical's
+<code>inChIKey</code> is checked against the <a href="https://bioregistry.io/registry/inchikey">inchikey</a> record. Every one of these
+is a Violation where it applies, and so is a missing ORCID iD or ROR ID; a funder's missing ROR ID is a Warning.</p>
+<p>Three checks elsewhere in the profile take their form from the same records: a <a href="#source-cells---cell-line">cell line</a>
+SHOULD carry its Cellosaurus accession (<code>CVCL_0440</code>, also written <code>RRID:CVCL_0440</code>), a
+<a href="#study---adverse-outcome-pathway">Study</a> SHOULD mention its pathway at its AOP-Wiki address, and an
+<a href="#assay---key-event">Assay</a> SHOULD mention the key event it measures at its AOP-Wiki address.</p>
 </body>
 </html>
